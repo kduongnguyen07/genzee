@@ -244,7 +244,7 @@
 
         <div class="handbook-grid">
           <!-- Step 1 Card -->
-          <div class="handbook-step-card active" id="step-1-card">
+          <div class="handbook-step-card" id="step-1-card">
             <div>
               <span class="step-label">Bước 01</span>
               <h3 class="step-title" id="step-1-title">Chậm lại 3 giây</h3>
@@ -252,23 +252,13 @@
                 Trước một thông tin gây giật gân, xúc động hoặc phẫn nộ, tuyệt đối không bấm nút "Chia sẻ" hoặc để lại "Bình luận" ngay lập tức.
               </p>
             </div>
-            
-            <div class="step-action-area">
-              <div class="step-timer-wrapper">
-                <svg class="svg-timer-circle" viewBox="0 0 44 44">
-                  <circle class="circle-bg" cx="22" cy="22" r="20" />
-                  <circle class="circle-progress" id="timer-progress" cx="22" cy="22" r="20" />
-                </svg>
-                <div class="timer-text" id="timer-text">Chưa kích hoạt</div>
-              </div>
-              <button class="btn-cyber" style="width: 100%; margin-top: 16px;" id="step1-start-btn">
-                BẮT ĐẦU ĐẾM NGƯỢC
-              </button>
+            <div style="margin-top: 24px; font-family: var(--font-mono); font-size: 11px; color: var(--primary-color); letter-spacing: 0.1em;">
+              [PHASE_01 // SECURE_EMOTIONS]
             </div>
           </div>
 
-          <!-- Step 2 Card (Locked initially) -->
-          <div class="handbook-step-card step-2-card" id="step-2-card">
+          <!-- Step 2 Card -->
+          <div class="handbook-step-card" id="step-2-card">
             <div>
               <span class="step-label">Bước 02</span>
               <h3 class="step-title" id="step-2-title">Truy vết nguồn tin</h3>
@@ -276,26 +266,12 @@
                 Kiểm tra xem nội dung đó đến từ tài khoản cá nhân nặc danh hay từ các cơ quan báo chí, trang tin chính thống có dấu tích xanh của cơ quan chức năng.
               </p>
             </div>
-            
-            <div class="step-action-area">
-              <!-- Mini Game Quiz Widget -->
-              <div class="quiz-widget" id="quiz-widget-area">
-                <div class="quiz-headline" id="quiz-headline">
-                  [KHÓA HUẤN LUYỆN BỊ KHÓA] Kích hoạt sau khi hoàn thành Bước 1.
-                </div>
-                <div class="quiz-options">
-                  <button class="quiz-btn" id="quiz-btn-real">Xác Thực</button>
-                  <button class="quiz-btn quiz-btn-fake" id="quiz-btn-fake">Tin Giả</button>
-                </div>
-                <div class="quiz-score-row">
-                  <span>KẾT QUẢ KIỂM TRA:</span>
-                  <span id="quiz-score">0/3 CHÍNH XÁC</span>
-                </div>
-              </div>
+            <div style="margin-top: 24px; font-family: var(--font-mono); font-size: 11px; color: var(--primary-color); letter-spacing: 0.1em;">
+              [PHASE_02 // VERIFY_ORIGIN]
             </div>
           </div>
 
-          <!-- Step 3 Card (Locked initially) -->
+          <!-- Step 3 Card -->
           <div class="handbook-step-card" id="step-3-card">
             <div>
               <span class="step-label">Bước 03</span>
@@ -304,36 +280,8 @@
                 Chủ động báo cáo (report) các trang tin độc hại, không chia sẻ các dữ liệu cá nhân hay thông tin định vị liên quan đến các khu vực quân sự, an ninh quốc phòng.
               </p>
             </div>
-            
-            <div class="step-action-area">
-              <div class="checklist-widget" id="checklist-area">
-                <label class="checklist-item" id="check-label-1">
-                  <input type="checkbox" id="check-safety-1">
-                  <span class="checkbox-custom"></span>
-                  <span class="checklist-text">Báo cáo (report) các trang tin độc hại</span>
-                </label>
-                <label class="checklist-item" id="check-label-2">
-                  <input type="checkbox" id="check-safety-2">
-                  <span class="checkbox-custom"></span>
-                  <span class="checklist-text">Không chia sẻ tọa độ, định vị, an ninh quốc phòng</span>
-                </label>
-                <label class="checklist-item" id="check-label-3">
-                  <input type="checkbox" id="check-safety-3">
-                  <span class="checkbox-custom"></span>
-                  <span class="checklist-text">Bật xác thực 2 bước bảo vệ tài khoản</span>
-                </label>
-              </div>
-
-              <!-- Live security progress meter -->
-              <div class="security-meter-wrapper">
-                <div class="security-meter-label">
-                  <span>CHỈ SỐ AN TOÀN SỐ:</span>
-                  <span id="security-percent" style="color: var(--primary-color);">0%</span>
-                </div>
-                <div class="security-meter-bar">
-                  <div class="security-meter-fill" id="security-meter-fill"></div>
-                </div>
-              </div>
+            <div style="margin-top: 24px; font-family: var(--font-mono); font-size: 11px; color: var(--primary-color); letter-spacing: 0.1em;">
+              [PHASE_03 // ACTIVE_SHIELD]
             </div>
           </div>
         </div>

@@ -848,7 +848,7 @@ header {
   transition: color 0.3s ease;
 }
 
-/* 3-Step Handbook Interactive Simulator */
+/* 3-Step Handbook Cards Fade-in Scroll Reveal */
 .handbook-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -858,78 +858,34 @@ header {
 .handbook-step-card {
   background: rgba(12, 18, 18, 0.95);
   border: 1px solid var(--outline-color);
-  padding: 32px;
+  padding: 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 320px;
+  min-height: 300px;
   position: relative;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.4s ease;
-  will-change: transform, border-color, background-color;
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, border-color, box-shadow;
 }
+
+.handbook-step-card.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.handbook-step-card:nth-child(1) { transition-delay: 0.1s; }
+.handbook-step-card:nth-child(2) { transition-delay: 0.35s; }
+.handbook-step-card:nth-child(3) { transition-delay: 0.6s; }
 
 .handbook-step-card:hover {
   transform: translateY(-6px);
-}
-
-.handbook-step-card.active {
   border-color: var(--primary-color);
-  background: rgba(18, 26, 26, 0.95);
-}
-
-.handbook-step-card.completed {
-  border-color: var(--primary-color);
-}
-
-/* Visual lock overlays */
-.handbook-step-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(5, 8, 8, 0.6);
-  backdrop-filter: blur(2px);
-  z-index: 10;
-  opacity: 1;
-  transition: opacity 0.5s ease;
-  pointer-events: auto;
-}
-
-.handbook-step-card::before {
-  content: 'lock';
-  font-family: 'Material Symbols Outlined';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 36px;
-  color: var(--outline-color);
-  z-index: 11;
-  opacity: 1;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-}
-
-/* Unlocked states */
-.handbook-step-card.active::after,
-.handbook-step-card.completed::after {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.handbook-step-card.active::before,
-.handbook-step-card.completed::before {
-  opacity: 0;
-}
-
-/* Success checkmark indicator */
-.handbook-step-card.completed .step-label::after {
-  content: ' ✓ COMPLETED';
-  color: var(--primary-color);
-  font-weight: bold;
-  margin-left: 8px;
+  box-shadow: 0 12px 30px rgba(0, 255, 136, 0.15);
 }
 
 .step-label {
@@ -997,152 +953,7 @@ header {
   min-width: 80px;
 }
 
-/* Step 2 Interactive News Quiz */
-.quiz-widget {
-  background: var(--surface-container-lowest);
-  border: 1px solid var(--outline-color);
-  padding: 16px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
 
-.quiz-headline {
-  font-size: 13px;
-  color: var(--on-surface);
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--outline-color);
-  line-height: 1.4;
-  height: 56px;
-  overflow: hidden;
-}
-
-.quiz-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.quiz-btn {
-  background: var(--surface-container-high);
-  border: 1px solid var(--outline-color);
-  color: var(--on-surface);
-  padding: 8px;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.quiz-btn:hover {
-  border-color: var(--primary-color);
-  background: rgba(0, 255, 136, 0.05);
-}
-
-.quiz-btn.quiz-btn-fake:hover {
-  border-color: var(--secondary-color);
-  background: rgba(255, 82, 92, 0.05);
-}
-
-.quiz-score-row {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 12px;
-  font-size: 11px;
-  color: var(--on-surface-variant);
-  border-top: 1px solid var(--outline-color);
-  padding-top: 8px;
-}
-
-/* Step 3 Green Zone Checklist */
-.checklist-widget {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.checklist-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  cursor: pointer;
-  position: relative;
-}
-
-.checklist-item input {
-  opacity: 0;
-  position: absolute;
-}
-
-.checkbox-custom {
-  width: 18px;
-  height: 18px;
-  border: 1px solid var(--outline-color);
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 2px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.checklist-item:hover .checkbox-custom {
-  border-color: var(--primary-color);
-}
-
-.checklist-item input:checked + .checkbox-custom {
-  background: var(--primary-color);
-  border-color: var(--primary-color);
-}
-
-.checklist-item input:checked + .checkbox-custom::after {
-  content: '✓';
-  color: var(--on-primary);
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.checklist-text {
-  font-size: 13px;
-  color: var(--on-surface-variant);
-  transition: color 0.3s ease;
-}
-
-.checklist-item input:checked ~ .checklist-text {
-  color: var(--on-surface);
-}
-
-.security-meter-wrapper {
-  margin-top: 16px;
-  border-top: 1px solid var(--outline-color);
-  padding-top: 12px;
-}
-
-.security-meter-label {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  margin-bottom: 6px;
-}
-
-.security-meter-bar {
-  height: 8px;
-  background: var(--surface-container-lowest);
-  border: 1px solid var(--outline-color);
-  width: 100%;
-  position: relative;
-}
-
-.security-meter-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--secondary-color);
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-              background-color 0.4s ease;
-  will-change: width;
-}
 
 /* Footer Section */
 footer {

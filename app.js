@@ -380,203 +380,26 @@ function initVideoHUD() {
   });
 }
 
-// 3-Step Interactive Handbook Logic
-let activeStep = 1;
-let completedSteps = { 1: false, 2: false, 3: false };
+// 3-Step Handbook Scroll Reveal Logic
+function initHandbookScrollReveal() {
+  const handbookGrid = document.querySelector(".handbook-grid");
+  if (!handbookGrid) return;
 
-// Step 1: 3-Second Wait Timer (Optimized with smooth CSS-driven transition)
-let step1Timer = null;
-let step1SecsLeft = 3;
-function initStep1() {
-  const btn = document.getElementById("step1-start-btn");
-  const timerCircle = document.getElementById("timer-progress");
-  const timerText = document.getElementById("timer-text");
-  const stepCard = document.getElementById("step-1-card");
-  
-  if (!btn) return;
-
-  btn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (completedSteps[1]) return;
-    
-    synth.playClick();
-    btn.disabled = true;
-    btn.innerText = "ĐANG ĐẾM NGƯỢC...";
-    step1SecsLeft = 3;
-    timerText.innerText = "Chậm lại 3s...";
-    
-    // Activate smooth continuous transition via CSS
-    timerCircle.style.transition = "stroke-dashoffset 3s linear";
-    timerCircle.style.strokeDashoffset = "0";
-
-    // Start ticking sound and text display interval
-    synth.playTick();
-    step1Timer = setInterval(() => {
-      step1SecsLeft--;
-      
-      if (step1SecsLeft <= 0) {
-        clearInterval(step1Timer);
-        timerText.innerText = "XÁC MINH XONG";
-        btn.innerText = "HOÀN THÀNH BƯỚC 1";
-        btn.style.background = "rgba(0, 240, 255, 0.2)";
-        btn.style.borderColor = "var(--primary-color)";
-        btn.style.color = "var(--primary-color)";
-        
-        stepCard.classList.add("completed");
-        completedSteps[1] = true;
-        synth.playSuccess();
-        
-        // Unlock Step 2
-        unlockStep(2);
-      } else {
-        synth.playTick();
-        timerText.innerText = `${step1SecsLeft} Giây...`;
-      }
-    }, 1000);
-  });
-}
-
-// Step 2: Interactive news quiz database
-const quizDatabase = [
-  {
-    text: "Tin số 1: 'Nhận ngay 500k lì xì tết từ Chính phủ khi truy cập đường link: gov-nhan-qua-free.com'",
-    isFake: true,
-    feedback: "CHÍNH XÁC. Đây là thủ đoạn lừa đảo Phishing tinh vi đánh vào lòng tham. Các website chính thống có đuôi .gov.vn"
-  },
-  {
-    text: "Tin số 2: 'Khuyến cáo khẩn cấp từ Bộ Y tế: Cách ly tuyệt đối khu vực có ca nghi nhiễm vi-rút lạ tại Hà Nội.' (Nguồn: Tài khoản cá nhân ẩn danh trên Tiktok)",
-    isFake: true,
-    feedback: "CHÍNH XÁC. Tin giả cực kỳ nguy hại gây hoang mang dư luận. Hãy luôn kiểm chứng tại các nguồn báo chí chính thống."
-  },
-  {
-    text: "Tin số 3: 'Bộ Ngoại giao Việt Nam ra công hàm phản đối hành vi vi phạm chủ quyền trên biển Đông của tàu nước ngoài.' (Nguồn: Báo Nhân Dân / VTV)",
-    isFake: false,
-    feedback: "CHÍNH XÁC. Đây là nguồn tin chính thống, có độ uy tín cao, phát ngôn chính thức của nhà nước."
-  }
-];
-let currentQuizIdx = 0;
-let quizScore = 0;
-
-function initStep2() {
-  const headline = document.getElementById("quiz-headline");
-  const btnReal = document.getElementById("quiz-btn-real");
-  const btnFake = document.getElementById("quiz-btn-fake");
-  const scoreElem = document.getElementById("quiz-score");
-  const stepCard = document.getElementById("step-2-card");
-  
-  if (!headline) return;
-
-  function loadQuestion() {
-    if (currentQuizIdx >= quizDatabase.length) {
-      headline.innerText = "CHÚC MỪNG! BẠN ĐÃ ĐẠT 3/3 ĐIỂM TRUY VẾT TIN TỨC.";
-      btnReal.style.display = "none";
-      btnFake.style.display = "none";
-      
-      stepCard.classList.add("completed");
-      completedSteps[2] = true;
-      synth.playSuccess();
-      
-      // Unlock Step 3
-      unlockStep(3);
-      return;
-    }
-
-    const q = quizDatabase[currentQuizIdx];
-    headline.innerText = q.text;
-    scoreElem.innerText = `${quizScore}/${quizDatabase.length} CHÍNH XÁC`;
-  }
-
-  function handleAnswer(answerIsFake) {
-    const q = quizDatabase[currentQuizIdx];
-    if (q.isFake === answerIsFake) {
-      synth.playSuccess();
-      quizScore++;
-      alert(`[XÁC THỰC THÀNH CÔNG] \n${q.feedback}`);
-    } else {
-      synth.playFail();
-      alert(`[THẤT BẠI] \nNội dung này là ${q.isFake ? "TIN GIẢ" : "TIN XÁC THỰC"}. ${q.feedback}`);
-    }
-    currentQuizIdx++;
-    loadQuestion();
-  }
-
-  btnReal.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (!completedSteps[1]) return;
-    handleAnswer(false);
-  });
-
-  btnFake.addEventListener("click", (e) => {
-    e.stopPropagation();
-    if (!completedSteps[1]) return;
-    handleAnswer(true);
-  });
-
-  loadQuestion();
-}
-
-// Step 3: Green Zone Checklist Diagnostic
-function initStep3() {
-  const checkboxes = document.querySelectorAll(".checklist-widget input[type='checkbox']");
-  const fill = document.getElementById("security-meter-fill");
-  const num = document.getElementById("security-percent");
-  const stepCard = document.getElementById("step-3-card");
-
-  if (checkboxes.length === 0) return;
-
-  checkboxes.forEach(box => {
-    box.addEventListener("change", () => {
-      synth.playClick();
-      
-      // Calculate checked percentage
-      const total = checkboxes.length;
-      const checked = document.querySelectorAll(".checklist-widget input[type='checkbox']:checked").length;
-      const percent = Math.round((checked / total) * 100);
-
-      fill.style.width = `${percent}%`;
-      num.innerText = `${percent}%`;
-
-      // Change fill color depending on rating
-      if (percent < 35) {
-        fill.style.backgroundColor = "var(--secondary-color)"; // Red Alert
-      } else if (percent < 70) {
-        fill.style.backgroundColor = "#ffc107"; // Yellow Warning
-      } else {
-        fill.style.backgroundColor = "var(--primary-color)"; // Green Safe Zone
-      }
-
-      if (checked === total) {
-        stepCard.classList.add("completed");
-        completedSteps[3] = true;
-        synth.playSuccess();
-        
-        // Final evaluation
-        setTimeout(() => {
-          synth.playSuccess();
-          alert("======= THÔNG BÁO QUÂN SỰ =======" + 
-                "\nChúc mừng chiến sĩ! Đồng chí đã hoàn thành tất cả các khóa huấn luyện tác chiến thông tin." +
-                "\nHãy mang tinh thần tự tôn dân tộc và tư duy sắc bén này để bảo vệ biên cương số của Tổ quốc!");
-        }, 600);
-      } else {
-        stepCard.classList.remove("completed");
-        completedSteps[3] = false;
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const cards = entry.target.querySelectorAll(".handbook-step-card");
+        cards.forEach(card => {
+          card.classList.add("show");
+        });
+        observer.unobserve(entry.target);
       }
     });
-  });
+  }, { threshold: 0.15 });
+
+  observer.observe(handbookGrid);
 }
 
-function unlockStep(stepNum) {
-  activeStep = stepNum;
-  const card = document.getElementById(`step-${stepNum}-card`);
-  if (card) {
-    card.classList.add("active");
-    card.style.opacity = "1";
-    card.style.pointerEvents = "auto";
-    
-    // play unlock alert sound
-    synth.playSuccess();
-  }
-}
 
 // Hover audio triggers for buttons and interactive items
 function initHoverAudio() {
@@ -645,13 +468,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initVideoHUD();
   initTypewriterTitle();
   
-  // Set initial step locks
-  document.getElementById("step-2-card").style.opacity = "0.4";
-  document.getElementById("step-2-card").style.pointerEvents = "none";
-  document.getElementById("step-3-card").style.opacity = "0.4";
-  document.getElementById("step-3-card").style.pointerEvents = "none";
-  
-  initStep1();
-  initStep2();
-  initStep3();
+  initHandbookScrollReveal();
 });
