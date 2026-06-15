@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chiến trường số: Nơi người trẻ giữ nước bằng lòng tự tôn dân tộc</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800&amp;family=Hanken+Grotesk:wght@400&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#7df4ff",
+                    "on-surface": "#e2e2e2",
+                    "secondary": "#ffb3b2",
+                    "tertiary-container": "#dcd9d8",
+                    "on-secondary-container": "#5b000f",
+                    "secondary-fixed-dim": "#ffb3b2",
+                    "on-primary": "#00363a",
+                    "surface-bright": "#37393a",
+                    "inverse-surface": "#e2e2e2",
+                    "surface-container": "#1e2020",
+                    "surface-tint": "#00dbe9",
+                    "tertiary": "#f8f5f5",
+                    "on-primary-fixed": "#002022",
+                    "surface-container-lowest": "#0c0f0f",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "surface": "#121414",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-primary-container": "#006970",
+                    "primary": "#dbfcff",
+                    "inverse-primary": "#006970",
+                    "on-tertiary": "#313030",
+                    "on-tertiary-container": "#5f5e5e",
+                    "inverse-on-surface": "#2f3131",
+                    "on-secondary": "#680012",
+                    "primary-container": "#00f0ff",
+                    "tertiary-fixed": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#92001e",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "surface-container-high": "#282a2b",
+                    "surface-dim": "#121414",
+                    "secondary-fixed": "#ffdad8",
+                    "surface-variant": "#333535",
+                    "on-secondary-fixed": "#410008",
+                    "on-error-container": "#ffdad6",
+                    "background": "#121414",
+                    "on-background": "#e2e2e2",
+                    "secondary-container": "#ff525c",
+                    "error": "#ffb4ab",
+                    "on-error": "#690005",
+                    "primary-fixed-dim": "#00dbe9",
+                    "outline": "#849495",
+                    "surface-container-highest": "#333535",
+                    "surface-container-low": "#1a1c1c",
+                    "on-surface-variant": "#b9cacb",
+                    "outline-variant": "#3b494b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "120px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "display-xl": [
+                            "anybody"
+                    ],
+                    "body-md": [
+                            "hankenGrotesk"
+                    ],
+                    "body-lg": [
+                            "hankenGrotesk"
+                    ],
+                    "headline-lg": [
+                            "anybody"
+                    ],
+                    "data-mono": [
+                            "jetbrainsMono"
+                    ],
+                    "label-caps": [
+                            "jetbrainsMono"
+                    ],
+                    "display-xl-mobile": [
+                            "anybody"
+                    ],
+                    "headline-lg-mobile": [
+                            "anybody"
+                    ]
+            },
+            "fontSize": {
+                    "display-xl": [
+                            "80px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "-0.04em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "20px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "data-mono": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display-xl-mobile": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        /* Digital Noise Texture */
+        .bg-noise {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        /* Grid Overlay */
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(125, 244, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(125, 244, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Typewriter Animation */
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 0 auto;
+            border-right: .15em solid #7df4ff;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #7df4ff; }
+        }
+
+        /* Cyberpunk Glitch effect on hover for cards */
+        .glitch-hover:hover {
+            box-shadow: 0 0 15px rgba(125, 244, 255, 0.3), inset 0 0 10px rgba(125, 244, 255, 0.1);
+            border-color: #7df4ff;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden">
+<!-- Background Textures -->
+<div class="fixed inset-0 pointer-events-none z-0 bg-noise mix-blend-overlay"></div>
+<div class="fixed inset-0 pointer-events-none z-0 bg-grid"></div>
+<!-- Top Navigation from JSON -->
+<nav class="bg-background/80 backdrop-blur-md dark:bg-background/80 docked full-width top-0 sticky z-50 border-b border-outline-variant dark:border-outline-variant flat no shadows">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="font-display-xl text-headline-lg-mobile md:text-headline-lg font-black text-primary-fixed dark:text-primary-fixed tracking-tighter">
+                CHIẾN TRƯỜNG SỐ
+            </div>
+<!-- Desktop Nav -->
+<ul class="hidden md:flex gap-8">
+<li><a class="font-data-mono text-data-mono uppercase tracking-widest text-primary-fixed border-b-2 border-primary-fixed pb-1 hover:bg-primary/10 transition-all duration-200 scale-95 active:scale-90 transition-transform" href="#">HỒ SƠ DỮ LIỆU</a></li>
+<li><a class="font-data-mono text-data-mono uppercase tracking-widest text-on-surface-variant hover:text-primary-fixed transition-colors duration-300 hover:bg-primary/10 transition-all duration-200 scale-95 active:scale-90 transition-transform" href="#">TRỰC QUAN</a></li>
+<li><a class="font-data-mono text-data-mono uppercase tracking-widest text-on-surface-variant hover:text-primary-fixed transition-colors duration-300 hover:bg-primary/10 transition-all duration-200 scale-95 active:scale-90 transition-transform" href="#">TIÊU ĐIỂM</a></li>
+<li><a class="font-data-mono text-data-mono uppercase tracking-widest text-on-surface-variant hover:text-primary-fixed transition-colors duration-300 hover:bg-primary/10 transition-all duration-200 scale-95 active:scale-90 transition-transform" href="#">LƯU TRỮ</a></li>
+</ul>
+<button class="font-data-mono text-data-mono uppercase tracking-widest bg-primary-fixed text-on-primary-fixed px-4 py-2 border border-primary-fixed hover:bg-transparent hover:text-primary-fixed transition-colors hidden md:block">
+                GIA NHẬP
+            </button>
+<!-- Mobile Menu Icon (Simplified for structure) -->
+<div class="md:hidden text-primary-fixed">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="relative z-10 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap">
+<!-- SECTION 1: HERO -->
+<section class="min-h-[819px] flex flex-col justify-center items-start pt-section-gap pb-gutter relative border-b border-outline-variant">
+<div class="grid grid-cols-4 md:grid-cols-12 gap-gutter w-full">
+<div class="col-span-4 md:col-span-10 md:col-start-2 flex flex-col gap-8">
+<div class="inline-flex items-center gap-2 font-data-mono text-label-caps text-primary-fixed border border-primary-fixed/30 bg-primary-fixed/5 px-3 py-1 self-start">
+<span class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span>
+                        [SECURE_CHANNEL_ACTIVE]
+                    </div>
+<h1 class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-on-surface uppercase break-words">
+<span class="block text-outline">Chiến trường số:</span>
+<span class="block text-primary-fixed typewriter inline-block max-w-full">Nơi người trẻ giữ nước</span>
+<span class="block">bằng lòng tự tôn dân tộc</span>
+</h1>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl border-l-2 border-primary-fixed pl-6 py-2 bg-surface-container-low/50">
+                        "Để hoàn thiện phần "Tiếng nói người trẻ" còn bỏ ngỏ trong bài viết, dưới đây là số liệu chi tiết:"
+                    </p>
+</div>
+</div>
+<!-- Decorative scanline element -->
+<div class="absolute bottom-0 left-0 w-full h-[1px] bg-primary-fixed/50 shadow-[0_0_10px_rgba(125,244,255,0.8)]"></div>
+</section>
+<!-- SECTION 2: DATA INSIGHTS (Bento Grid Style) -->
+<section class="py-section-gap border-b border-outline-variant">
+<div class="grid grid-cols-4 md:grid-cols-12 gap-gutter w-full">
+<div class="col-span-4 md:col-span-12 mb-gutter flex items-center justify-between">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">
+                        [DATA_LOG // INSIGHTS]
+                    </h2>
+<div class="h-[1px] flex-grow ml-8 bg-outline-variant hidden md:block"></div>
+</div>
+<!-- Card 1 -->
+<div class="col-span-4 md:col-span-6 bg-[#1A1A1A] border border-outline-variant p-8 relative group glitch-hover transition-all duration-300">
+<div class="absolute top-0 right-0 p-4 font-data-mono text-label-caps text-outline">LOG_01</div>
+<div class="font-display-xl text-[64px] leading-none font-black text-primary-fixed mb-6 tracking-tighter scoreboard-number" data-target="87.4">0.0</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Sinh viên được hỏi cho biết mạng xã hội (Facebook, TikTok, Zalo) là nguồn tiếp cận thông tin hằng ngày chính của họ.
+                    </p>
+</div>
+<!-- Card 2 -->
+<div class="col-span-4 md:col-span-6 bg-[#1A1A1A] border border-outline-variant p-8 relative group glitch-hover transition-all duration-300">
+<div class="absolute top-0 right-0 p-4 font-data-mono text-label-caps text-outline">LOG_02</div>
+<div class="font-display-xl text-[64px] leading-none font-black text-secondary-container mb-6 tracking-tighter scoreboard-number" data-target="78.2">0.0</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Sinh viên thừa nhận đã từng ít nhất một lần bấm tương tác (Like, Share, Comment) hoặc tin vào một thông tin sau đó được xác nhận là tin giả (Fake news) hoặc thông tin sai lệ.
+                    </p>
+</div>
+<!-- Card 3 -->
+<div class="col-span-4 md:col-span-12 bg-[#1A1A1A] border border-outline-variant p-8 relative group glitch-hover transition-all duration-300 flex flex-col md:flex-row items-center gap-8">
+<div class="absolute top-0 right-0 p-4 font-data-mono text-label-caps text-outline">LOG_03</div>
+<div class="font-display-xl text-[80px] md:text-[120px] leading-none font-black text-primary-fixed tracking-tighter scoreboard-number flex-shrink-0" data-target="62.5">0.0</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+                        Sinh viên thú thực họ thường chia sẻ các tin tức "giật gân", "hot" theo xu hướng dựa trên cảm xúc nhất thời mà không có thói quen kiểm tra nguồn chính thống trước khi bấm nút.
+                    </p>
+</div>
+</div>
+</section>
+<!-- SECTION 3: VIDEO -->
+<section class="py-section-gap">
+<div class="grid grid-cols-4 md:grid-cols-12 gap-gutter w-full">
+<div class="col-span-4 md:col-span-12 mb-gutter flex items-center justify-between">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">
+                        [TRANSMISSION // INTERVIEW]
+                    </h2>
+<div class="h-[1px] flex-grow ml-8 bg-outline-variant hidden md:block"></div>
+</div>
+<div class="col-span-4 md:col-span-10 md:col-start-2 aspect-video bg-surface-container border border-primary-fixed/50 relative overflow-hidden group cursor-pointer">
+<!-- Placeholder Image for Video -->
+<img alt="Cinematic shot of a young person working late at night in a dark room illuminated by the blue glow of multiple computer screens displaying complex data graphs. The mood is intense, urgent, and focused, reflecting a cyber-security or digital activist environment." class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500 mix-blend-luminosity" data-alt="A cinematic, high-contrast medium shot of a Gen Z individual intensely focused on a glowing digital interface in a dimly lit, brutalist command center. The scene is bathed in cold cyan and harsh white light emitting from the screens, casting sharp shadows against the dark grey walls. The overall aesthetic is cyber-editorial and gritty, conveying a sense of urgent digital activism and technological warfare." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYyTrGZXCpc5wv845uh3--cMoCkje74q4-p64PfimpmsURLfEJk2MMJCo9KvmkGRObd0qC5xSvEOmRA4POAMIz9TTgZrP6YLXQdXw6RzOm5ZUkWuYZIs3Fr2hHj3_IMNBad2ju7YFiOjsAh4wSJzsr35SUPjCcWLyHjoXDcT4tD_2zXNnj2fQybk27BH9hAz7pKEzp59lFQXhZCMwX3-mmKlZpgVo17XiQLvMcJ-HkNdlYpk6tB5c5dpSH2DyowaA9gEKvHMtFIFY"/>
+<!-- Play Button Overlay -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-20 h-20 border-2 border-primary-fixed rounded-full flex items-center justify-center bg-background/50 backdrop-blur-sm group-hover:scale-110 group-hover:bg-primary-fixed/20 transition-all duration-300">
+<span class="material-symbols-outlined text-primary-fixed text-4xl ml-2" data-icon="play_arrow" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<!-- Digital UI elements on video player -->
+<div class="absolute bottom-4 left-4 font-data-mono text-label-caps text-primary-fixed bg-background/80 px-2 py-1">REC // 00:00:00</div>
+<div class="absolute top-4 right-4 flex gap-1">
+<div class="w-2 h-2 bg-secondary-container rounded-full animate-pulse"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer from JSON -->
+<section class="py-section-gap border-t border-outline-variant relative z-10 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-4 md:grid-cols-12 gap-gutter w-full">
+<div class="col-span-4 md:col-span-12 mb-gutter flex items-center justify-between">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">
+        [STRATEGY // HANDBOOK]
+      </h2>
+<div class="h-[1px] flex-grow ml-8 bg-outline-variant hidden md:block"></div>
+</div>
+<!-- Card 1 -->
+<div class="col-span-4 md:col-span-4 bg-[#1A1A1A] border border-outline-variant p-6 relative group glitch-hover transition-all duration-300 cursor-pointer">
+<div class="absolute top-0 right-0 p-4 font-data-mono text-label-caps text-primary-fixed">01</div>
+<h3 class="font-bold text-body-lg text-primary-fixed mb-4 uppercase tracking-wider">Bước 1 - Chậm lại 3 giây</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Trước một thông tin gây giật gân, xúc động hoặc phẫn nộ, tuyệt đối không bấm nút 'Chia sẻ' hoặc để lại 'Bình luận' ngay lập tức.
+      </p>
+<div class="mt-6 h-1 w-0 bg-primary-fixed group-hover:w-full transition-all duration-500"></div>
+</div>
+<!-- Card 2 -->
+<div class="col-span-4 md:col-span-4 bg-[#1A1A1A] border border-outline-variant p-6 relative group glitch-hover transition-all duration-300 cursor-pointer">
+<div class="absolute top-0 right-0 p-4 font-data-mono text-label-caps text-secondary-container">02</div>
+<h3 class="font-bold text-body-lg text-secondary-container mb-4 uppercase tracking-wider">Bước 2 - Truy vết nguồn tin</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Kiểm tra xem nội dung đó đến từ tài khoản cá nhân nặc danh hay từ các cơ quan báo chí, trang tin chính thống có dấu tích xanh của cơ quan chức năng.
+      </p>
+<div class="mt-6 h-1 w-0 bg-secondary-container group-hover:w-full transition-all duration-500"></div>
+</div>
+<!-- Card 3 -->
+<div class="col-span-4 md:col-span-4 bg-[#1A1A1A] border border-outline-variant p-6 relative group glitch-hover transition-all duration-300 cursor-pointer">
+<div class="absolute top-0 right-0 p-4 font-data-mono text-label-caps text-primary-fixed">03</div>
+<h3 class="font-bold text-body-lg text-primary-fixed mb-4 uppercase tracking-wider">Bước 3 - Thiết lập 'Vùng xanh' cá nhân</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Chủ động báo cáo (report) các trang tin độc hại, không chia sẻ các dữ liệu cá nhân hay thông tin định vị liên quan đến các khu vực quân sự, an ninh quốc phòng.
+      </p>
+<div class="mt-6 h-1 w-0 bg-primary-fixed group-hover:w-full transition-all duration-500"></div>
+</div>
+</div>
+</section><footer class="bg-surface-container-lowest dark:bg-surface-container-lowest full-width bottom border-t border-outline-variant flat no shadows relative z-20">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-gutter gap-4">
+<div class="font-display-xl text-body-lg font-bold text-primary-fixed">
+                DIGITAL BATTLEFIELD
+            </div>
+<div class="font-data-mono text-label-caps text-on-surface dark:text-on-surface">
+                © 2024 DIGITAL BATTLEFIELD // ALL RIGHTS RESERVED
+            </div>
+<ul class="flex gap-6 font-data-mono text-label-caps">
+<li><a class="text-on-tertiary-fixed-variant hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">QUYỀN RIÊNG TƯ</a></li>
+<li><a class="text-on-tertiary-fixed-variant hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">ĐIỀU KHOẢN</a></li>
+<li><a class="text-on-tertiary-fixed-variant hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">LIÊN HỆ</a></li>
+</ul>
+</div>
+</footer>
+<!-- Simple script for scoreboard animation -->
+<script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll('.scoreboard-number');
+            
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const duration = 2000; // ms
+                    const step = target / (duration / 16); // roughly 60fps
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        current += step;
+                        if (current < target) {
+                            counter.innerText = current.toFixed(1) + '%';
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.innerText = target.toFixed(1) + '%';
+                        }
+                    };
+                    
+                    // Simple intersection observer to trigger when in view
+                    const observer = new IntersectionObserver((entries) => {
+                        if(entries[0].isIntersecting) {
+                            updateCounter();
+                            observer.disconnect();
+                        }
+                    });
+                    
+                    observer.observe(counter);
+                });
+            };
+
+            animateCounters();
+        });
+    </script>
+</body></html>
