@@ -62,22 +62,6 @@ body {
   min-height: 100vh;
 }
 
-/* Wallpaper background overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background-image: url('wallpaper.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  opacity: 0.16; /* Subtle military backdrop */
-  filter: saturate(0.5) contrast(1.1) brightness(0.7);
-  pointer-events: none;
-  transform: translateZ(0); /* GPU Acceleration */
-}
-
 /* Background Effects */
 .bg-noise {
   position: fixed;
@@ -118,6 +102,53 @@ body::before {
 @keyframes scanlineMove {
   0% { transform: translateY(-10vh); }
   100% { transform: translateY(110vh); }
+}
+
+/* Section specific backgrounds for parallax scrolling */
+.hero-sec, .section-gap {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-sec::before,
+#insights::before,
+#transmission::before,
+#handbook::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  pointer-events: none;
+  transform: translateZ(0);
+  transition: opacity 0.5s ease;
+  will-change: opacity;
+}
+
+.hero-sec::before {
+  background-image: url('wallpaper.jpg');
+  opacity: 0.24; /* Assembly seating wallpaper */
+  filter: saturate(0.55) contrast(1.1) brightness(0.6);
+}
+
+#insights::before {
+  background-image: url('z7940015071959_91da8ebdbdec15dd469626991dd773ed.jpg');
+  opacity: 0.18; /* Building walk path with umbrellas */
+  filter: saturate(0.45) contrast(1.15) brightness(0.45);
+}
+
+#transmission::before {
+  background-image: url('z7940015114830_43bb46cf6dbbdb546e01ba21f5446528.jpg');
+  opacity: 0.16; /* Front lawn of defense center */
+  filter: saturate(0.4) contrast(1.1) brightness(0.45);
+}
+
+#handbook::before {
+  background-image: url('z7940015080583_9762569705295cf5389a39bcb2ffc898.jpg');
+  opacity: 0.18; /* Students marching walk path */
+  filter: saturate(0.45) contrast(1.15) brightness(0.45);
 }
 
 /* Typography and Editorial Layout */
@@ -293,7 +324,7 @@ header {
   text-transform: uppercase;
 }
 
-/* Hero Section */
+/* Hero Section animations */
 .hero-sec {
   min-height: calc(100vh - 80px);
   display: flex;
@@ -347,6 +378,29 @@ header {
   text-shadow: 0 0 12px rgba(0, 255, 136, 0.4);
 }
 
+/* Fade-in Animation for Hero Content */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.65s; }
+.delay-4 { animation-delay: 0.9s; }
+.delay-5 { animation-delay: 1.15s; }
+
 /* Terminal Widget */
 .terminal-widget {
   background: rgba(12, 18, 18, 0.9);
@@ -377,11 +431,6 @@ header {
   background: var(--primary-color);
   display: inline-block;
   animation: pulseDot 1.5s infinite;
-}
-
-@keyframes pulseDot {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 1; }
 }
 
 .terminal-body {
@@ -418,33 +467,6 @@ header {
 }
 
 /* Bento Grid Stats Section */
-.section-gap {
-  padding: 120px 0;
-  border-bottom: 1px solid var(--outline-color);
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 60px;
-}
-
-.section-title {
-  font-size: clamp(24px, 4vw, 36px);
-  color: var(--on-surface);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.section-line {
-  height: 1px;
-  background: var(--outline-color);
-  flex-grow: 1;
-  margin-left: 32px;
-}
-
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -586,7 +608,7 @@ header {
   padding-top: 16px;
 }
 
-/* Video Section - Split Layout redesign */
+/* Video Section - Split Layout */
 .video-split-grid {
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -757,7 +779,7 @@ header {
   z-index: 4;
 }
 
-/* Focus Transcript Card Redesign */
+/* Focus Transcript Card */
 .focus-transcript-card {
   background: rgba(12, 18, 18, 0.95);
   border: 1px solid var(--outline-color);
@@ -809,7 +831,7 @@ header {
   justify-content: space-between;
 }
 
-/* Subtitles box below split */
+/* Subtitles box */
 .video-captions {
   background: rgba(6, 9, 9, 0.9);
   border: 1px solid var(--outline-color);
@@ -902,7 +924,7 @@ header {
   opacity: 0;
 }
 
-/* Success checkmark indicator (top corner) */
+/* Success checkmark indicator */
 .handbook-step-card.completed .step-label::after {
   content: ' ✓ COMPLETED';
   color: var(--primary-color);
@@ -917,10 +939,6 @@ header {
   text-transform: uppercase;
   margin-bottom: 16px;
   display: inline-block;
-}
-
-.handbook-step-card.step-2-card .step-label {
-  color: var(--primary-color);
 }
 
 .step-title {
@@ -938,7 +956,7 @@ header {
 
 .step-action-area {
   margin-top: auto;
-  z-index: 12; /* make sure actions sit above blur overlay when active */
+  z-index: 12;
 }
 
 /* Step 1 Timer Animation */
@@ -965,7 +983,7 @@ header {
 
 .svg-timer-circle .circle-progress {
   stroke: var(--primary-color);
-  stroke-dasharray: 126; /* 2 * PI * r = 2 * 3.14159 * 20 */
+  stroke-dasharray: 126;
   stroke-dashoffset: 126;
   transition: stroke-dashoffset 1s linear;
   will-change: stroke-dashoffset;
