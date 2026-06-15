@@ -1248,3 +1248,17 @@ footer {
     text-align: center;
   }
 }
+
+/* Typewriter blinking cursor */
+.typewriter-cursor {
+  display: inline-block;
+  width: 12px;
+  height: 0.95em;
+  background-color: var(--primary-color);
+  margin-left: 6px;
+  vertical-align: middle;
+  animation: blinkCursor 0.8s step-end infinite;
+  box-shadow: 0 0 8px var(--primary-color);
+  will-change: opacity;
+}
+

@@ -605,6 +605,36 @@ function initAudioHUDToggle() {
   });
 }
 
+// Typewriter title animation
+function initTypewriterTitle() {
+  const container = document.getElementById("typing-title");
+  if (!container) return;
+
+  const text = "Giữ vững chủ quyền số bằng tự tôn dân tộc";
+  let charIndex = 0;
+  
+  // Clear container but keep a cursor span
+  container.innerHTML = `<span class="typewriter-cursor"></span>`;
+  const cursor = container.querySelector(".typewriter-cursor");
+
+  // Typewriting speed
+  const typingSpeed = 60; // ms per char
+
+  // Delay before typing starts
+  setTimeout(() => {
+    const typingInterval = setInterval(() => {
+      if (charIndex < text.length) {
+        // Insert character before the cursor
+        const charNode = document.createTextNode(text.charAt(charIndex));
+        container.insertBefore(charNode, cursor);
+        charIndex++;
+      } else {
+        clearInterval(typingInterval);
+      }
+    }, typingSpeed);
+  }, 600); // Trigger after hero starts fading in
+}
+
 // System Init on DOMContentLoaded
 document.addEventListener("DOMContentLoaded", () => {
   initAudioHUDToggle();
@@ -613,6 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCounters();
   initDetailsToggle();
   initVideoHUD();
+  initTypewriterTitle();
   
   // Set initial step locks
   document.getElementById("step-2-card").style.opacity = "0.4";
